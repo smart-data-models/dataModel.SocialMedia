@@ -16,8 +16,14 @@ The following entity types are available:
 
 
 ### Contributors
-[Link](https://github.com/smart-data-models/dataModel.SocialMedia/blob/master/CONTRIBUTORS.yaml) to the 2 current contributors of the data models of this Subject.
+[Link](https://github.com/smart-data-models/dataModel.SocialMedia/blob/master/CONTRIBUTORS.yaml) to the 3 current contributors of the data models of this Subject.
 
 
 ### Contribution
 You can raise an [issue](https://github.com/smart-data-models/dataModel.SocialMedia/issues) or submit your [PR](https://github.com/smart-data-models/dataModel.SocialMedia/pulls) on existing data models
+
+### Stay up to date
+
+Get the latest updates on the data models on [smartdatamodels.org](https://smartdatamodels.org).
+
+Subscribe to the [newsletter](https://smartdatamodels.org/index.php/subscriptions-page/) to receive the updates by email.
