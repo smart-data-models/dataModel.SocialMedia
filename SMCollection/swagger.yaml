@@ -1,52 +1,108 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    SMCollection: 
-      $ref: "https://smart-data-models.github.io/dataModel.SocialMedia/SMCollection/model.yaml#/SMCollection"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.SocialMedia/SMCollection/swagger.yaml
 info:
-  description:  |
-    This entity contains a harmonised description of a generic SMCollection made for the Social Media domain. This entity is primarily associated with the process of collection of Social Media posts (primarily Twitter).
   title: SMCollection
-  version: "0.1.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - SMCollection
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.SocialMedia/SMCollection/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.SocialMedia/SMCollection/examples/example-normalized.jsonld"
+  description: This entity contains a harmonised description of a generic SMCollection made for the Social Media domain. This entity is primarily associated with the process of collection of Social Media posts (primarily Twitter).
+  version: 0.1.1
+externalDocs:
+  description: SMCollection data model
+  url: https://github.com/smart-data-models/dataModel.SocialMedia/tree/master/SMCollection
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getSMCollectionEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - SMCollection
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/SMCollection'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.SocialMedia/SMCollection/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:SMCollection:001
+                    type: SMCollection
+                    description: this is a collection of posts
+                    groupedAt: '2020-12-24T12:00:00Z'
+                    hasPosts:
+                    - urn:ngsi-ld:SMPost:125
+                    - urn:ngsi-ld:SMPost:124
+                    hasAnalysis:
+                    - urn:ngsi-ld:Analysis:331
+                    location:
+                      type: Point
+                      coordinates:
+                      - 40.3
+                      - 25.5
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.SocialMedia/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.SocialMedia/SMCollection/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:SMCollection:001
+                    type: SMCollection
+                    description:
+                      type: Property
+                      value: this is a collection of posts
+                    groupedAt:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2020-12-24T12:00:00Z'
+                    hasAnalysis:
+                    - type: Relationship
+                      object: urn:ngsi-ld:SMAnalysis:331
+                      datasetId: urn:ngsi-ld:Dataset:SMAnalysis:331
+                    - type: Relationship
+                      object: urn:ngsi-ld:SMAnalysis:332
+                      datasetId: urn:ngsi-ld:Dataset:SMAnalysis:332
+                    hasPosts:
+                    - type: Relationship
+                      object: urn:ngsi-ld:SMPost:125
+                      datasetId: urn:ngsi-ld:Dataset:SMPost:125
+                    - type: Relationship
+                      object: urn:ngsi-ld:SMPost:124
+                      datasetId: urn:ngsi-ld:Dataset:SMPost:124
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 40.3
+                        - 25.5
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.SocialMedia/master/context.jsonld
+components:
+  schemas:
+    SMCollection:
+      $ref: https://smart-data-models.github.io/dataModel.SocialMedia/SMCollection/model.yaml#/SMCollection

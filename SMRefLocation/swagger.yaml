@@ -1,52 +1,89 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    SMRefLocation: 
-      $ref: "https://smart-data-models.github.io/dataModel.SocialMedia/SMRefLocation/model.yaml#/SMRefLocation"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.SocialMedia/SMRefLocation/swagger.yaml
 info:
-  description:  |
-    This entity contains a harmonised description of a generic SM Reference Location (SMRefLocation) made for the Social Media domain.
   title: SMRefLocation
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - SMRefLocation
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.SocialMedia/SMRefLocation/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.SocialMedia/SMRefLocation/examples/example-normalized.jsonld"
+  description: This entity contains a harmonised description of a generic SM Reference Location (SMRefLocation) made for the Social Media domain.
+  version: 0.0.1
+externalDocs:
+  description: SMRefLocation data model
+  url: https://github.com/smart-data-models/dataModel.SocialMedia/tree/master/SMRefLocation
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getSMRefLocationEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - SMRefLocation
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/SMRefLocation'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.SocialMedia/SMRefLocation/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:RefLocation:00
+                    type: SMRefLocation
+                    address:
+                      addressLocality: Thessaloniki
+                    location:
+                      type: Point
+                      coordinates:
+                      - 40.3
+                      - 25.5
+                    locationReferencedBy: urn:ngsi-ld:SMPost:123
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.SocialMedia/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.SocialMedia/SMRefLocation/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:RefLocation:00
+                    type: SMRefLocation
+                    address:
+                      type: Property
+                      value:
+                        addressLocality: Thessaloniki
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 40.3
+                        - 25.5
+                    locationReferencedBy:
+                      type: Relationship
+                      object: urn:ngsi-ld:SMPost:123
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.SocialMedia/master/context.jsonld
+components:
+  schemas:
+    SMRefLocation:
+      $ref: https://smart-data-models.github.io/dataModel.SocialMedia/SMRefLocation/model.yaml#/SMRefLocation
