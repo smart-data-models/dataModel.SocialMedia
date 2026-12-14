@@ -7,7 +7,7 @@ Version: 0.0.1
 This entity contains a harmonised description of a generic SM Reference Location (SMRefLocation) made for the Social Media domain.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.SocialMedia/SMRefLocation/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.SocialMedia/SMRefLocation/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.SocialMedia/blob/master/SMRefLocation/doc/spec.md)
 
